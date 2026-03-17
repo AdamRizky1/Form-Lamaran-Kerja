@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form Lamaran Kerja</title>
+  <style>
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #f0f2f5;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      color: #222;
+    }
+
+    .header {
+      background-color: #1a3c6e;
+      color: white;
+      text-align: center;
+    }
+
+    .header-inner {
+      padding: 24px 20px 18px;
+    }
+
+    .header h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 26px;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #aac4e8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .svg-wave {
+      display: block;
+      width: 100%;
+      line-height: 0;
+    }
+
+    .wrapper {
+      max-width: 860px;
+      margin: 30px auto;
+      padding: 0 16px 60px;
+    }
+
+    .svg-ornamen {
+      text-align: center;
+      margin: 4px 0 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #d0d7e3;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .card-head {
+      background-color: #1a3c6e;
+      color: #ffffff;
+      padding: 10px 20px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .card-body {
+      padding: 20px 24px;
+    }
+
+    .form-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .form-table tr {
+      border-bottom: 1px solid #eef0f4;
+    }
+
+    .form-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .form-table td {
+      padding: 10px 8px;
+      vertical-align: middle;
+    }
+
+    .form-table td.label-col {
+      width: 210px;
+      font-weight: bold;
+      color: #444;
+      vertical-align: top;
+      padding-top: 13px;
+    }
+
+    .form-table td.label-col .req {
+      color: #cc2222;
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    input[type="url"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #b0bac8;
+      border-radius: 5px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      color: #222;
+      background-color: #f8f9fc;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #1a3c6e;
+      background-color: #fff;
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .opsi-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f4fa;
+      border: 1px solid #c8d3e8;
+      border-radius: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .opsi-item input {
+      accent-color: #1a3c6e;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 6px;
+      border: 1px dashed #b0bac8;
+      border-radius: 5px;
+      background: #f8f9fc;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #1a3c6e;
+      cursor: pointer;
+    }
+
+    #sig-canvas {
+      display: block;
+      width: 100%;
+      height: 110px;
+      background: #f8f9fc;
+      border: 1px solid #b0bac8;
+      border-radius: 5px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .btn-hapus {
+      margin-top: 6px;
+      padding: 5px 16px;
+      background: #f0f0f0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      color: #444;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #888;
+      margin-top: 3px;
+    }
+
+    .btn-wrap {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    input[type="submit"],
+    input[type="reset"] {
+      padding: 11px 36px;
+      border: none;
+      border-radius: 6px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 15px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="submit"] {
+      background-color: #1a3c6e;
+      color: white;
+    }
+
+    input[type="reset"] {
+      background-color: #e8ecf2;
+      color: #444;
+      border: 1px solid #c0c8d8;
+    }
+
+    .footer {
+      text-align: center;
+      color: #888;
+      font-size: 12px;
+      margin-top: 40px;
+      padding-bottom: 20px;
+    }
+
+  </style>
+</head>
+<body>
+
+
+<div class="header">
+  <div class="header-inner">
+	<img src="img-form/Logo Bento.png" style="display:block; height:70px; width:70px; border-radius:50%; object-fit:cover; margin:0 auto 10px auto;">
+    <h1>FORMULIR LAMARAN KERJA</h1>
+    <p>PT. Bento Never Quit</p>
+  </div>
+
+  <svg class="svg-wave" viewBox="0 0 900 45"
+       xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,0 C200,45 400,0 600,25 C750,45 850,10 900,25 L900,45 L0,45 Z"
+          fill="#f0f2f5"/>
+  </svg>
+</div>
+
+<div class="wrapper">
+
+  <div class="svg-ornamen">
+    <svg viewBox="0 0 500 30" xmlns="http://www.w3.org/2000/svg" width="100%" height="30">
+      <line x1="0"   y1="15" x2="190" y2="15" stroke="#b0bac8" stroke-width="1"/>
+      <polygon points="245,3 264,15 245,27 226,15" fill="#1a3c6e"/>
+      <polygon points="245,8 259,15 245,22 231,15" fill="#ffffff"
+               stroke="#1a3c6e" stroke-width="1"/>
+      <line x1="300" y1="15" x2="500" y2="15" stroke="#b0bac8" stroke-width="1"/>
+      <circle cx="204" cy="15" r="3" fill="#1a3c6e"/>
+      <circle cx="286" cy="15" r="3" fill="#1a3c6e"/>
+    </svg>
+  </div>
+
+  <form action="#" method="post" enctype="multipart/form-data">
+
+    <div class="card">
+      <div class="card-head"> 1. Data Pribadi</div>
+      <div class="card-body">
+        <table class="form-table">
+          <tr>
+            <td class="label-col">Nama Lengkap <span class="req">*</span></td>
+            <td><input type="text" name="nama"
+                 placeholder="Masukkan nama lengkap sesuai KTP" required/></td>
+          </tr>
+          <tr>
+            <td class="label-col">NIK / No. KTP</td>
+            <td><input type="text" name="nik" maxlength="16"
+                 placeholder="16 digit nomor KTP"/></td>
+          </tr>
+          <tr>
+            <td class="label-col">Jenis Kelamin <span class="req">*</span></td>
+            <td>
+              <div class="opsi-group">
+                <label class="opsi-item">
+                  <input type="radio" name="gender" value="L" required> Laki-laki
+                </label>
+                <label class="opsi-item">
+                  <input type="radio" name="gender" value="P"> Perempuan
+                </label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Tempat Lahir</td>
+            <td><input type="text" name="tempat_lahir" placeholder="Kota tempat lahir"/></td>
+          </tr>
+          <tr>
+            <td class="label-col">Tanggal Lahir <span class="req">*</span></td>
+            <td><input type="date" name="tgl_lahir" required/></td>
+          </tr>
+          <tr>
+            <td class="label-col">Agama</td>
+            <td>
+              <select name="agama">
+                <option value="">-- Pilih Agama --</option>
+                <option>Islam</option>
+                <option>Kristen Protestan</option>
+                <option>Kristen Katolik</option>
+                <option>Hindu</option>
+                <option>Buddha</option>
+                <option>Konghucu</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Status Pernikahan</td>
+            <td>
+              <select name="status_nikah">
+                <option value="">-- Pilih Status --</option>
+                <option>Belum Menikah</option>
+                <option>Menikah</option>
+                <option>Duda / Janda</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Golongan Darah</td>
+            <td>
+              <div class="opsi-group">
+                <label class="opsi-item"><input type="radio" name="gol_darah" value="A"> A</label>
+                <label class="opsi-item"><input type="radio" name="gol_darah" value="B"> B</label>
+                <label class="opsi-item"><input type="radio" name="gol_darah" value="AB"> AB</label>
+                <label class="opsi-item"><input type="radio" name="gol_darah" value="O"> O</label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Alamat Lengkap <span class="req">*</span></td>
+            <td><textarea name="alamat"
+                 placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota/Kab, Provinsi"
+                 required></textarea></td>
+          </tr>
+          <tr>
+            <td class="label-col">No. Telepon / HP <span class="req">*</span></td>
+            <td><input type="tel" name="telepon" placeholder="08xxxxxxxxxx" required/></td>
+          </tr>
+          <tr>
+            <td class="label-col">Alamat Email <span class="req">*</span></td>
+            <td><input type="email" name="email" placeholder="nama@email.com" required/></td>
+          </tr>
+          <tr>
+            <td class="label-col">LinkedIn / Portfolio</td>
+            <td><input type="url" name="linkedin"
+                 placeholder="https://linkedin.com/in/..."/></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"> 2. Riwayat Pendidikan</div>
+      <div class="card-body">
+        <table class="form-table">
+          <tr>
+            <td class="label-col">Pendidikan Terakhir <span class="req">*</span></td>
+            <td>
+              <select name="pendidikan" required>
+                <option value="">-- Pilih Jenjang --</option>
+                <option>SD</option>
+                <option>SMP</option>
+                <option>SMA / SMK</option>
+                <option>D1 / D2 / D3</option>
+                <option>S1 / D4</option>
+                <option>S2</option>
+                <option>S3</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Nama Institusi <span class="req">*</span></td>
+            <td><input type="text" name="institusi"
+                 placeholder="Nama Universitas / Sekolah" required/></td>
+          </tr>
+          <tr>
+            <td class="label-col">Jurusan / Prodi</td>
+            <td><input type="text" name="jurusan"
+                 placeholder="Contoh: Teknik Informatika"/></td>
+          </tr>
+          <tr>
+            <td class="label-col">Tahun Lulus</td>
+            <td><input type="number" name="tahun_lulus"
+                 min="1980" max="2030" placeholder="2024"/></td>
+          </tr>
+          <tr>
+            <td class="label-col">IPK / Nilai Rata-rata</td>
+            <td>
+              <input type="number" name="ipk"
+                     step="0.01" min="0" max="4" placeholder="3.50"/>
+              <p class="hint">Skala 0.00 &ndash; 4.00</p>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"> 3. Posisi &amp; Pengalaman Kerja</div>
+      <div class="card-body">
+        <table class="form-table">
+          <tr>
+            <td class="label-col">Posisi Dilamar <span class="req">*</span></td>
+            <td>
+              <select name="posisi" required>
+                <option value="">-- Pilih Posisi --</option>
+                <option>Frontend Developer</option>
+                <option>Backend Developer</option>
+                <option>Full Stack Developer</option>
+                <option>UI/UX Designer</option>
+                <option>Data Analyst</option>
+                <option>Product Manager</option>
+                <option>HR &amp; Recruitment</option>
+                <option>Marketing Digital</option>
+                <option>Akuntan / Finance</option>
+                <option>Lainnya</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Tipe Pekerjaan <span class="req">*</span></td>
+            <td>
+              <div class="opsi-group">
+                <label class="opsi-item">
+                  <input type="radio" name="tipe_kerja" value="fulltime" required> Full-time
+                </label>
+                <label class="opsi-item">
+                  <input type="radio" name="tipe_kerja" value="parttime"> Part-time
+                </label>
+                <label class="opsi-item">
+                  <input type="radio" name="tipe_kerja" value="freelance"> Freelance
+                </label>
+                <label class="opsi-item">
+                  <input type="radio" name="tipe_kerja" value="magang"> Magang
+                </label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Mode Kerja</td>
+            <td>
+              <div class="opsi-group">
+                <label class="opsi-item">
+                  <input type="radio" name="mode_kerja" value="onsite"> On-site
+                </label>
+                <label class="opsi-item">
+                  <input type="radio" name="mode_kerja" value="remote"> Remote
+                </label>
+                <label class="opsi-item">
+                  <input type="radio" name="mode_kerja" value="hybrid"> Hybrid
+                </label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Pengalaman Kerja</td>
+            <td>
+              <select name="pengalaman">
+                <option value="">-- Pilih --</option>
+                <option>Fresh Graduate (belum ada pengalaman)</option>
+                <option>Kurang dari 1 tahun</option>
+                <option>1 &ndash; 2 tahun</option>
+                <option>3 &ndash; 5 tahun</option>
+                <option>Lebih dari 5 tahun</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Perusahaan Terakhir</td>
+            <td><input type="text" name="perusahaan_lama"
+                 placeholder="Nama perusahaan sebelumnya (jika ada)"/></td>
+          </tr>
+          <tr>
+            <td class="label-col">Gaji Diharapkan (Rp)</td>
+            <td><input type="number" name="gaji"
+                 placeholder="Contoh: 8000000" min="0"/></td>
+          </tr>
+          <tr>
+            <td class="label-col">Bisa Mulai Bekerja</td>
+            <td><input type="date" name="mulai_kerja"/></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">4. Keahlian &amp; Kemampuan</div>
+      <div class="card-body">
+        <table class="form-table">
+          <tr>
+            <td class="label-col">Alat yang pernah digunakan</td>
+            <td>
+              <div class="opsi-group">
+                <label class="opsi-item">
+                  <input type="checkbox" name="skill" value="html_css"> HTML/CSS
+                </label>
+                <label class="opsi-item">
+                  <input type="checkbox" name="skill" value="javascript"> JavaScript
+                </label>
+                <label class="opsi-item">
+                  <input type="checkbox" name="skill" value="php"> PHP
+                </label>
+                <label class="opsi-item">
+                  <input type="checkbox" name="skill" value="python"> Python
+                </label>
+                <label class="opsi-item">
+                  <input type="checkbox" name="skill" value="java"> Java
+                </label>
+                <label class="opsi-item">
+                  <input type="checkbox" name="skill" value="sql"> SQL / Database
+                </label>
+                <label class="opsi-item">
+                  <input type="checkbox" name="skill" value="react"> React / Vue
+                </label>
+                <label class="opsi-item">
+                  <input type="checkbox" name="skill" value="figma"> Figma / UI Design
+                </label>
+                <label class="opsi-item">
+                  <input type="checkbox" name="skill" value="office"> Ms. Office
+                </label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Kemampuan Bahasa</td>
+            <td>
+              <div class="opsi-group">
+                <label class="opsi-item">
+                  <input type="checkbox" name="bahasa" value="indonesia" checked> Indonesia
+                </label>
+                <label class="opsi-item">
+                  <input type="checkbox" name="bahasa" value="inggris"> Inggris
+                </label>
+                <label class="opsi-item">
+                  <input type="checkbox" name="bahasa" value="mandarin"> Mandarin
+                </label>
+                <label class="opsi-item">
+                  <input type="checkbox" name="bahasa" value="jepang"> Jepang
+                </label>
+                <label class="opsi-item">
+                  <input type="checkbox" name="bahasa" value="arab"> Arab
+                </label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Kemampuan Mengetik</td>
+            <td>
+              <div class="opsi-group">
+                <label class="opsi-item">
+                  <input type="radio" name="mengetik" value="lambat"> &lt; 30 kpm
+                </label>
+                <label class="opsi-item">
+                  <input type="radio" name="mengetik" value="sedang"> 30&ndash;60 kpm
+                </label>
+                <label class="opsi-item">
+                  <input type="radio" name="mengetik" value="cepat"> &gt; 60 kpm
+                </label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Tingkat Keahlian IT</td>
+            <td>
+              <input type="range" name="level_it" min="1" max="10" value="5"/>
+              <p class="hint">Geser: 1 (Pemula) &ndash; 10 (Ahli)</p>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Keahlian Lainnya</td>
+            <td>
+              <textarea name="keahlian_lain"
+                placeholder="Tuliskan keahlian atau sertifikasi lain yang relevan..."></textarea>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">5. Dokumen &amp; Surat</div>
+      <div class="card-body">
+        <table class="form-table">
+          <tr>
+            <td class="label-col">Upload CV / Resume <span class="req">*</span></td>
+            <td>
+              <input type="file" name="cv_file"
+                     accept=".pdf,.doc,.docx" required/>
+              <p class="hint">Format: PDF / DOC / DOCX &mdash; Maks. 2 MB</p>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Foto Formal</td>
+            <td>
+              <input type="file" name="foto" accept="image/*"/>
+              <p class="hint">Format: JPG / PNG &mdash; Maks. 1 MB, ukuran 3x4 atau 4x6</p>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Alasan Bekerja <span class="req">*</span></td>
+            <td>
+              <textarea name="motivasi" rows="5"
+                placeholder="Ceritakan mengapa Anda tertarik bergabung dan apa kontribusi yang dapat Anda berikan..."
+                required></textarea>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Mengetahui Lowongan Dari</td>
+            <td>
+              <select name="info_dari">
+                <option value="">-- Pilih Sumber --</option>
+                <option>LinkedIn</option>
+                <option>Jobstreet / Indeed</option>
+                <option>Website Perusahaan</option>
+                <option>Instagram / Media Sosial</option>
+                <option>Rekomendasi Kenalan</option>
+                <option>Lainnya</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Pertanyaan / Catatan</td>
+            <td>
+              <textarea name="catatan"
+                placeholder="Apakah ada hal lain yang ingin Anda sampaikan kepada tim HRD kami?"></textarea>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"> 6. Persetujuan &amp; Tanda Tangan Digital</div>
+      <div class="card-body">
+
+        <div style="margin-bottom:16px;">
+          <svg viewBox="0 0 700 18" xmlns="http://www.w3.org/2000/svg"
+               width="100%" height="18">
+            <line x1="0" y1="9" x2="700" y2="9"
+                  stroke="#b0bac8" stroke-width="1" stroke-dasharray="5,5"/>
+            <circle cx="348" cy="9" r="5" fill="#ffffff" stroke="#1a3c6e" stroke-width="1.5"/>
+            <circle cx="348" cy="9" r="2.5" fill="#1a3c6e"/>
+            <circle cx="326" cy="9" r="2.5" fill="#1a3c6e" opacity="0.35"/>
+            <circle cx="370" cy="9" r="2.5" fill="#1a3c6e" opacity="0.35"/>
+          </svg>
+        </div>
+
+        <table class="form-table">
+          <tr>
+            <td colspan="2">
+              <label class="opsi-item" style="width:100%;">
+                <input type="checkbox" name="setuju_data" required>
+                &nbsp;Saya menyatakan bahwa seluruh data yang saya isi adalah
+                <b>benar dan dapat dipertanggungjawabkan</b>.
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              <label class="opsi-item" style="width:100%;">
+                <input type="checkbox" name="setuju_privasi">
+                &nbsp;Saya menyetujui <u>Kebijakan Privasi</u> perusahaan terkait
+                pemrosesan data pribadi saya.
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              <label class="opsi-item" style="width:100%;">
+                <input type="checkbox" name="bersedia_seleksi">
+                &nbsp;Saya bersedia mengikuti seluruh proses seleksi termasuk tes
+                dan wawancara.
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col" style="vertical-align:top;padding-top:14px;">
+              Tanda Tangan Digital
+            </td>
+            <td>
+              <canvas id="sig-canvas"></canvas>
+              <br>
+              <button type="button" class="btn-hapus"
+                      onclick="clearSig()">&#10006; Hapus Tanda Tangan</button>
+              <p class="hint">
+                Gambar tanda tangan Anda menggunakan mouse atau sentuhan layar.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Tanggal Pengisian</td>
+            <td><input type="date" name="tgl_isi"/></td>
+          </tr>
+        </table>
+
+        <div style="margin-top:22px;margin-bottom:14px;">
+          <svg viewBox="0 0 700 22" xmlns="http://www.w3.org/2000/svg"
+               width="100%" height="22">
+            <line x1="0"   y1="11" x2="260" y2="11" stroke="#b0bac8" stroke-width="1"/>
+            <rect  x="285" y="4"   width="130" height="14" rx="7"
+                   fill="none" stroke="#1a3c6e" stroke-width="1.5"/>
+            <circle cx="320" cy="11" r="3" fill="#1a3c6e"/>
+            <circle cx="350" cy="11" r="3" fill="#1a3c6e"/>
+            <circle cx="380" cy="11" r="3" fill="#1a3c6e"/>
+            <line x1="440" y1="11" x2="700" y2="11" stroke="#b0bac8" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="btn-wrap">
+          <input type="submit" value="  Kirim Lamaran  "/>
+          <input type="reset"  value="  Reset Formulir  "/>
+        </div>
+
+      </div>
+    </div>
+
+  </form>
+
+  <div class="footer">
+    &copy; 2025 PT. Nusantara Jaya Abadi &nbsp;&mdash;&nbsp; Form Lamaran Kerja
+  </div>
+</div>
+
+<script>
+  var canvas = document.getElementById('sig-canvas');
+  var ctx    = canvas.getContext('2d');
+  canvas.width  = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+
+  var drawing = false;
+  var lastX = 0, lastY = 0;
+
+  function getPos(e) {
+    var rect = canvas.getBoundingClientRect();
+    var src  = e.touches ? e.touches[0] : e;
+    return {
+      x: src.clientX - rect.left,
+      y: src.clientY - rect.top
+    };
+  }
+  canvas.onmousedown = function(e) {
+    drawing = true;
+    var p = getPos(e);
+    lastX = p.x; lastY = p.y;
+  };
+  canvas.onmousemove = function(e) {
+    if (!drawing) return;
+    var p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+    ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = '#1a3c6e';
+    ctx.lineWidth   = 2;
+    ctx.lineCap     = 'round';
+    ctx.stroke();
+    lastX = p.x; lastY = p.y;
+  };
+  canvas.onmouseup    = function() { drawing = false; };
+  canvas.onmouseleave = function() { drawing = false; };
+
+  // Touch events (untuk HP / tablet)
+  canvas.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    drawing = true;
+    var p = getPos(e); lastX = p.x; lastY = p.y;
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', function(e) {
+    e.preventDefault();
+    if (!drawing) return;
+    var p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+    ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = '#1a3c6e';
+    ctx.lineWidth   = 2;
+    ctx.lineCap     = 'round';
+    ctx.stroke();
+    lastX = p.x; lastY = p.y;
+  }, { passive: false });
+
+  canvas.addEventListener('touchend', function() { drawing = false; });
+  function clearSig() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+</script>
+
+</body>
+</html>
